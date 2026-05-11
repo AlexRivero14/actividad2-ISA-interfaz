@@ -1,0 +1,415 @@
+<style>
+:root{
+  --bg:#f5f3ef;
+  --card:#ffffff;
+  --border:#dcd8d2;
+  --text:#1f1f1f;
+  --muted:#77726b;
+  --soft:#f7f6f4;
+  --green-bg:#e6f3d8;
+  --green:#5f8d2b;
+  --gold:#c88719;
+}
+
+body{
+  background:var(--bg);
+  font-family: Inter, sans-serif;
+}
+
+.wrapper{
+  max-width:390px;
+  margin:0 auto;
+  padding:14px;
+  background:var(--bg);
+}
+
+.top-label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:0 1px 0 rgba(0,0,0,0.02);
+}
+
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:14px;
+}
+
+.station-title{
+  font-size:28px;
+  font-weight:600;
+  line-height:1.1;
+  margin:0;
+  color:var(--text);
+}
+
+.station-address{
+  margin-top:6px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.icon-btn{
+  color:#b5b1aa;
+  font-size:18px;
+}
+
+.tags{
+  display:flex;
+  gap:8px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+
+.tag{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:6px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--soft);
+  font-size:12px;
+  color:#5e5953;
+}
+
+.section-title{
+  font-size:12px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#7d776f;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.fuel-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid #ece8e2;
+  font-size:15px;
+}
+
+.fuel-row:last-child{
+  border-bottom:none;
+}
+
+.price-highlight{
+  background:var(--green-bg);
+  color:var(--green);
+  font-weight:700;
+  padding:5px 10px;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.price{
+  font-weight:600;
+  color:var(--text);
+}
+
+.main-button{
+  width:100%;
+  margin-top:16px;
+  border:1px solid #d7d2cb;
+  background:#fff;
+  border-radius:10px;
+  padding:13px;
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.main-button:hover{
+  background:#faf9f7;
+}
+
+.rating-flex{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:18px;
+}
+
+.rating-number{
+  font-size:52px;
+  line-height:1;
+  font-weight:600;
+  color:var(--text);
+}
+
+.rating-small{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.stars{
+  display:flex;
+  gap:2px;
+  margin-bottom:4px;
+}
+
+.star{
+  font-size:18px;
+  color:#d7d3cd;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.star.active{
+  color:var(--gold);
+}
+
+.review-count{
+  font-size:13px;
+  color:var(--muted);
+}
+
+textarea{
+  width:100%;
+  box-sizing:border-box;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  resize:none;
+  height:86px;
+  font-size:14px;
+  background:#fff;
+  margin-top:10px;
+  outline:none;
+}
+
+textarea:focus{
+  border-color:#bcb5ac;
+}
+
+.comment{
+  display:flex;
+  gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid #ece8e2;
+}
+
+.comment:last-child{
+  border-bottom:none;
+  padding-bottom:0;
+}
+
+.avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:600;
+  flex-shrink:0;
+}
+
+.avatar.blue{
+  background:#dbe9ff;
+  color:#4571b8;
+}
+
+.avatar.green{
+  background:#e5f4dd;
+  color:#5b8f3b;
+}
+
+.comment-name{
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+}
+
+.comment-text{
+  margin:4px 0 0;
+  font-size:14px;
+  color:#57524c;
+  line-height:1.45;
+}
+
+.comment-stars{
+  color:var(--gold);
+  font-size:13px;
+}
+</style>
+
+<div class="wrapper">
+
+  <div class="top-label">
+    <input type="checkbox">
+    <span>Resultados de búsqueda</span>
+  </div>
+
+  <!-- CARD GASOLINERA -->
+  <div class="card">
+
+    <div class="card-header">
+      <div>
+        <h1 class="station-title">Repsol - Alcorcón Norte</h1>
+        <div class="station-address">
+          Av. de las Retamas, 12 · 0.8 km
+        </div>
+      </div>
+
+      <i class="ti ti-heart icon-btn"></i>
+    </div>
+
+    <div class="tags">
+      <div class="tag">
+        <i class="ti ti-clock"></i> 24h
+      </div>
+
+      <div class="tag">
+        <i class="ti ti-gas-station"></i> Autoservicio
+      </div>
+
+      <div class="tag">
+        <i class="ti ti-shopping-bag"></i> Tienda
+      </div>
+    </div>
+
+    <div class="section-title">Precios actualizados hoy</div>
+
+    <div class="fuel-row">
+      <span>Gasolina 95</span>
+      <span class="price-highlight">1.549 €/L</span>
+    </div>
+
+    <div class="fuel-row">
+      <span>Gasolina 98</span>
+      <span class="price">1.699 €/L</span>
+    </div>
+
+    <div class="fuel-row">
+      <span>Diésel</span>
+      <span class="price">1.489 €/L</span>
+    </div>
+
+    <div class="fuel-row">
+      <span>GLP</span>
+      <span class="price">0.899 €/L</span>
+    </div>
+
+    <button class="main-button">
+      <i class="ti ti-map-pin"></i>
+      Cómo llegar ↗
+    </button>
+
+  </div>
+
+  <!-- CARD VALORACIONES -->
+  <div class="card">
+
+    <div class="section-title">Valoraciones</div>
+
+    <div class="rating-flex">
+
+      <div>
+        <div class="rating-number">4.2</div>
+        <div class="rating-small">sobre 5</div>
+      </div>
+
+      <div>
+        <div class="stars">
+          <span class="star active">★</span>
+          <span class="star active">★</span>
+          <span class="star active">★</span>
+          <span class="star active">★</span>
+          <span class="star">★</span>
+        </div>
+
+        <div class="review-count">127 valoraciones</div>
+      </div>
+
+    </div>
+
+    <div class="section-title">Deja tu valoración</div>
+
+    <div class="stars" id="rating-stars">
+      <span class="star" onclick="rate(1)">★</span>
+      <span class="star" onclick="rate(2)">★</span>
+      <span class="star" onclick="rate(3)">★</span>
+      <span class="star" onclick="rate(4)">★</span>
+      <span class="star" onclick="rate(5)">★</span>
+    </div>
+
+    <textarea placeholder="Escribe un comentario (opcional)..."></textarea>
+
+    <button class="main-button" style="margin-top:12px;">
+      Enviar valoración ↗
+    </button>
+
+    <div style="margin-top:20px;" class="section-title">
+      Comentarios recientes
+    </div>
+
+    <div class="comment">
+
+      <div class="avatar blue">MG</div>
+
+      <div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="comment-name">María G.</div>
+          <div class="comment-stars">★★★★★</div>
+        </div>
+
+        <p class="comment-text">
+          Muy limpia y el personal muy amable. Precios ajustados.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="comment">
+
+      <div class="avatar green">JR</div>
+
+      <div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="comment-name">Juan R.</div>
+          <div class="comment-stars">★★★★</div>
+        </div>
+
+        <p class="comment-text">
+          Buena ubicación. A veces hay cola en hora punta.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function rate(value) {
+  const stars = document.querySelectorAll('#rating-stars .star');
+
+  stars.forEach((star, index) => {
+    if(index < value){
+      star.classList.add('active');
+    } else {
+      star.classList.remove('active');
+    }
+  });
+}
+</script>
